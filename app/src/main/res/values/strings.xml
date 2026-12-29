@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Mini Banking App</string>
+    <string name="home">Home</string>
+    <string name="transactions">Transactions</string>
+    <string name="cards">Cards</string>
+    <string name="profile">Profile</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="save">Save</string>
+    <string name="amount">Amount</string>
+    <string name="description">Description</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+</resources>
