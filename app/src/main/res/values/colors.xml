@@ -22,4 +22,5 @@
     <!-- Bottom Nav -->
     <color name="nav_active">#0062FF</color>
     <color name="nav_inactive">#86868B</color>
+    <color name="surface">#FFFFFF</color>
 </resources>

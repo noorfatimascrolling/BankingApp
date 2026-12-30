@@ -30,11 +30,17 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            // Bypassing Firebase for Demo purposes
+            android.content.SharedPreferences p = getSharedPreferences("user", MODE_PRIVATE);
+            if (!email.equals(p.getString("email", "")) || !password.equals(p.getString("password", ""))) {
+                Toast.makeText(this, "Wrong email or password", Toast.LENGTH_SHORT).show();
+                return;
+            }
             Toast.makeText(this, "Login Successful (Demo)", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(LoginActivity.this, MainActivity.class));
             finish();
         });
+
+        findViewById(R.id.tv_forgot_password).setOnClickListener(v -> startActivity(new Intent(this, ForgotPasswordActivity.class)));
 
         tvSignupLink.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, SignupActivity.class));

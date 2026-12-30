@@ -51,14 +51,27 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         int colorRes = transaction.getType().equals("INCOME") ? R.color.income_green : R.color.expense_red;
         holder.tvAmount.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), colorRes));
 
-        holder.itemView.setOnLongClickListener(v -> {
-            if (longClickListener != null) {
-                longClickListener.onLongClick(transaction);
-                return true;
-            }
-            return false;
+        holder.itemView.setOnClickListener(v -> {
+            android.widget.PopupMenu popup = new android.widget.PopupMenu(v.getContext(), v);
+            addActions(popup.getMenu(), v, transaction);
+            popup.show();
+        });
+        holder.itemView.setOnCreateContextMenuListener((menu, v, info) -> addActions(menu, v, transaction));
+    }
+
+    private void addActions(android.view.Menu menu, View v, Transaction t) {
+        menu.add("Edit").setOnMenuItemClickListener(i -> {
+            if (editListener != null) editListener.onLongClick(t);
+            return true;
+        });
+        menu.add("Delete").setOnMenuItemClickListener(i -> {
+            if (longClickListener != null) longClickListener.onLongClick(t);
+            return true;
         });
     }
+
+    private OnTransactionLongClickListener editListener;
+    public void setOnEditListener(OnTransactionLongClickListener listener) { this.editListener = listener; }
 
     @Override
     public int getItemCount() {

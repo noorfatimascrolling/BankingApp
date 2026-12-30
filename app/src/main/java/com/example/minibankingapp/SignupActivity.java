@@ -32,7 +32,16 @@ public class SignupActivity extends AppCompatActivity {
                 return;
             }
 
-            // Bypassing Firebase for Demo purposes
+            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() || password.length() < 6) {
+                Toast.makeText(this, "Use a valid email and 6+ character password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            android.content.SharedPreferences old = getSharedPreferences("user", MODE_PRIVATE);
+            if (!email.equals(old.getString("email", ""))) {
+                // A different person is signing up, so remove the previous user's records
+                new Thread(() -> com.example.minibankingapp.data.database.AppDatabase.getInstance(this).clearAllTables()).start();
+            }
+            old.edit().putString("name", name).putString("email", email).putString("password", password).apply();
             Toast.makeText(SignupActivity.this, "Account Created (Demo)", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(SignupActivity.this, MainActivity.class));
             finish();

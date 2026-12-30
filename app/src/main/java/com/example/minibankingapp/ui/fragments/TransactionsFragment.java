@@ -55,6 +55,19 @@ public class TransactionsFragment extends Fragment {
                     .show();
         });
         
+        adapter.setOnEditListener(t -> {
+            EditText title = new EditText(getContext());
+            title.setText(t.getTitle());
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Edit title").setView(title)
+                    .setPositiveButton("Save", (d, w) -> {
+                        Transaction changed = new Transaction(title.getText().toString(), t.getAmount(), t.getCategory(), t.getDate(), t.getType());
+                        changed.setId(t.getId());
+                        viewModel.update(changed);
+                    })
+                    .setNegativeButton("Cancel", null).show();
+        });
+
         viewModel.getAllTransactions().observe(getViewLifecycleOwner(), transactions -> {
             allTransactionsList = transactions;
             applyFilters(etSearch.getText().toString());
